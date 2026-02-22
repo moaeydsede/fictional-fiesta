@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>JoodKids | ملابس أطفال</title>
+  <link rel="icon" href="favicon.png" type="image/png"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="topStrip">
+    <div class="wrap topStripInner">
+      <div class="miniLinks"><span id="adminLinks" style="display:none">
+        <a href="admin.html" class="adminLink">لوحة الإدارة</a>
+        <a href="import.html" class="adminLink">استيراد 500</a>
+      </span></div>
+      <div class="phone" id="companyPhone">☎ —</div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap headerInner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">JK</div>
+        <div>
+          <div class="brandName" id="companyName">JoodKids</div>
+          <div class="brandTag" id="companyTag">Kids clothes</div>
+        </div>
+      </div>
+      <div class="headerActions">
+        <button class="ghostBtn" id="openFilters">☰ التصنيفات</button>
+        <div class="search">
+          <input id="searchInput" placeholder="ابحث… (اسم/كود)" type="search"/>
+          <button id="clearSearch" aria-label="مسح">✕</button>
+        </div>
+        <button class="cartBtn" id="openCart">🛒 <span>السلة</span><span class="badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="pageHead">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <span class="crumb current" id="crumbCat">كل المنتجات</span>
+      </div>
+      <h1 class="pageTitle">ملابس أطفال</h1>
+      <p class="pageSub" id="companyDesc">—</p>
+    </div>
+  </section>
+
+  <main class="wrap layout">
+    <aside class="sidebar">
+      <div class="sideCard">
+        <div class="sideTitle">التصنيفات (حسب الكود)</div>
+        <div class="muted small" style="margin-bottom:8px">الكود &lt; 1000 → أول رقم • الكود ≥ 1000 → أول رقمين</div>
+        <div class="sideList" id="categoryList"></div>
+      </div>
+
+      <div class="sideCard">
+        <div class="sideTitle">فرز</div>
+        <select id="sortSelect" class="select">
+          <option value="reco">مقترح</option>
+          <option value="price_asc">السعر: من الأقل</option>
+          <option value="price_desc">السعر: من الأعلى</option>
+          <option value="name">الاسم</option>
+          <option value="code">الكود</option>
+        </select>
+      </div>
+
+      <div class="sideCard">
+        <div class="sideTitle">تصفية</div>
+        <div class="pills">
+          <button class="pill active" data-tag="all">الكل</button>
+          <button class="pill" data-tag="offer">عروض</button>
+          <button class="pill" data-tag="new">جديد</button>
+          <button class="pill" data-tag="popular">الأكثر</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="toolbar">
+        <div class="count muted" id="resultCount">—</div>
+        <div class="delivery muted" id="companyDelivery">🚚 —</div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="sideCard">
+          <div style="font-weight:1000">لا يوجد نتائج</div>
+          <div class="muted">جرّب بحث آخر.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footerInner">
+      <div>
+        <div class="footerTitle">بيانات الشركة</div>
+        <div class="muted" id="footerCompany">—</div>
+      </div>
+      <div>
+        <div class="footerTitle">روابط</div>
+        <a href="#" id="fbLink" target="_blank" rel="noreferrer">Facebook</a>
+        <a href="#" id="igLink" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="#" id="mapLink" target="_blank" rel="noreferrer">Map</a>
+      </div>
+      <div>
+        <div class="footerTitle">الدفع</div>
+        <div class="payRow">
+<img src="pay-instapay.svg" alt="InstaPay"/>
+          <img src="pay-vodafonecash.svg" alt="Vodafone Cash"/>
+          <img src="pay-etisalatcash.svg" alt="Etisalat Cash"/>
+          <img src="pay-orangecash.svg" alt="Orange Cash"/>
+        </div>
+      </div>
+    </div>
+    <div class="wrap copyright muted">© <span id="year"></span> <span id="companyCopy">JoodKids</span></div>
+  </footer>
+
+  <div id="mobileCartBar" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:110;display:none">
+    <button id="mobileCartBtn" class="primary" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span>فتح السلة</span>
+      <span style="display:flex;gap:10px;align-items:center">
+        <span class="badge" id="mobileCartCount">0</span>
+        <span class="total" id="mobileCartTotal">0</span>
+      </span>
+    </button>
+  </div>
+
+
+  <!-- Install bar -->
+  <div id="installBar">
+    <div>
+      <div style="font-weight:1000">تثبيت التطبيق</div>
+      <div class="muted small">ثبّت JoodKids على شاشة الموبايل</div>
+    </div>
+    <button class="btn" id="installBtn">تثبيت</button>
+    <button class="x" id="installClose">✕</button>
+  </div>
+
+  <!-- Mobile filters -->
+  <aside class="drawer" id="filtersDrawer" aria-hidden="true">
+    <div class="drawerBg" id="filtersBg"></div>
+    <div class="drawerPanel">
+      <div class="drawerHead">
+        <div class="drawerTitle">التصنيفات</div>
+        <button class="xBtn" id="closeFilters">✕</button>
+      </div>
+      <div class="drawerBody">
+        <div class="sideList" id="categoryListMobile"></div>
+        <select id="sortSelectMobile" class="select" style="margin-top:10px">
+          <option value="reco">مقترح</option>
+          <option value="price_asc">السعر: من الأقل</option>
+          <option value="price_desc">السعر: من الأعلى</option>
+          <option value="name">الاسم</option>
+          <option value="code">الكود</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product modal -->
+  <aside class="modal" id="productModal" aria-hidden="true">
+    <div class="modalBg" id="productBg"></div>
+    <div class="modalPanel">
+      <div class="modalHead">
+        <div>
+          <div class="mTitle" id="mName">—</div>
+          <div class="muted small" id="mMeta">—</div>
+        </div>
+        <button class="xBtn" id="closeProduct">✕</button>
+      </div>
+      <div class="mBody">
+        <div class="mMedia">
+          <img id="mImg" alt=""/>
+          <div class="tagRow" id="mTags"></div>
+          <div class="gallery" id="mGallery"></div>
+        </div>
+        <div class="mInfo">
+          <div class="muted" id="mDesc"></div>
+          <div class="optTitle">المقاسات</div>
+          <div class="optGrid" id="sizeGrid"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap">
+            <div class="price" id="mPrice">0</div>
+            <div class="qty">
+              <button class="qBtn" id="decQty">−</button>
+              <span class="qNum" id="qtyNum">1</span>
+              <button class="qBtn" id="incQty">+</button>
+            </div>
+          </div>
+          <button class="primary" id="addToCartBtn">إضافة للسلة</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawerBg" id="cartBg"></div>
+    <div class="drawerPanel cartPanel">
+      <div class="drawerHead">
+        <div class="drawerTitle">السلة</div>
+        <button class="xBtn" id="closeCart">✕</button>
+      </div>
+      <div class="drawerBody">
+        <div class="cartItems" id="cartItems"></div>
+        <div class="line"></div>
+        <div class="row"><span class="muted">الإجمالي</span><span class="total" id="cartTotal">0</span></div>
+        <textarea class="field" id="note" placeholder="ملاحظة (اختياري)"></textarea>
+        <div class="row2">
+          <button class="danger" id="clearCart">تفريغ</button>
+          <button class="primary" id="waOrder">إتمام الطلبية</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- Checkout modal -->
+  <aside class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modalBg" id="checkoutBg"></div>
+    <div class="modalPanel" style="max-width:520px">
+      <div class="modalHead">
+        <div>
+          <div class="mTitle">بيانات العميل</div>
+          <div class="muted small">أدخل البيانات لإتمام الطلبية ثم إرسالها على واتساب</div>
+        </div>
+        <button class="xBtn" id="closeCheckout">✕</button>
+      </div>
+      <div class="mBody" style="display:block">
+        <div class="sideCard" style="margin-bottom:10px">
+          <div class="muted small" style="margin-bottom:8px">طريقة الدفع</div>
+          <div class="payRow" style="justify-content:flex-start;gap:8px;flex-wrap:wrap">
+<img src="pay-instapay.svg" alt="InstaPay" title="InstaPay"/>
+            <img src="pay-vodafonecash.svg" alt="Vodafone Cash" title="Vodafone Cash"/>
+            <img src="pay-etisalatcash.svg" alt="Etisalat Cash" title="Etisalat Cash"/>
+            <img src="pay-orangecash.svg" alt="Orange Cash" title="Orange Cash"/>
+          </div>
+          <select class="field" id="payMethod" style="margin-top:10px">
+<option value="InstaPay">InstaPay</option>
+            <option value="Vodafone Cash">Vodafone Cash</option>
+            <option value="Etisalat Cash">Etisalat Cash</option>
+            <option value="Orange Cash">Orange Cash</option>
+          </select>
+        </div>
+
+        <input class="field" id="cName" placeholder="اسم العميل" />
+        <input class="field" id="cPhone" placeholder="رقم الموبايل" inputmode="tel" style="margin-top:10px"/>
+        <input class="field" id="cCity" placeholder="المحافظة / المدينة" style="margin-top:10px"/>
+        <textarea class="field" id="cAddress" placeholder="العنوان بالتفصيل" style="margin-top:10px;min-height:80px"></textarea>
+
+        <div class="sideCard" style="margin-top:10px">
+          <div class="muted small" style="margin-bottom:8px">شركة الشحن</div>
+          <input class="field" id="shipCompany" placeholder="اكتب اسم شركة الشحن" />
+        </div>
+
+        <div class="row2" style="margin-top:12px">
+          <button class="btn" id="backToCart">رجوع للسلة</button>
+          <button class="primary" id="sendWA">إرسال على واتساب</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+
+  <script src="firebase-config.js"></script>
+  <script src="install.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then((reg)=>{try{reg.update();}catch(e){}; navigator.serviceWorker.addEventListener("controllerchange", ()=>{window.location.reload();});}).catch(()=>{});
+    }
+  </script>
+
+  <script>
+    (function(){
+      const links = document.getElementById('adminLinks');
+      const logo = document.querySelector('.logo');
+      if(!links || !logo) return;
+      const qs = new URLSearchParams(location.search);
+      if(qs.get('admin')==='1'){ links.style.display='inline'; return; }
+      let taps=0; let t=null;
+      logo.style.cursor='pointer';
+      logo.addEventListener('click', ()=>{
+        taps++;
+        clearTimeout(t);
+        t=setTimeout(()=>taps=0, 1200);
+        if(taps>=7){
+          links.style.display = (links.style.display==='none'?'inline':'none');
+          taps=0;
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
